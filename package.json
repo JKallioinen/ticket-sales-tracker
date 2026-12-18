@@ -1,0 +1,30 @@
+{
+  "name": "ticket-sales-tracker",
+  "version": "1.0.0",
+  "description": "A web application for tracking hockey ticket availability and collecting historical availability data.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "history": "node scripts/initialize-history.js",
+    "test": "node --test"
+},
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "ticket-availability",
+    "web-scraping",
+    "data-collection"
+  ],
+  "author": "Jimi Kallioinen",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "csv-writer": "^1.6.0",
+    "express": "^5.2.1"
+  }
+}

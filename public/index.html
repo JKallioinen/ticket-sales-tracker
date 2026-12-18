@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ticket Sales Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round">
+                        <path d="M4 20V14M10 20V9M16 20V4M3 20H21"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1>Ticket Sales Tracker</h1>
+                    <p>Ticket availability dashboard</p>
+                </div>
+            </div>
+
+            <span id="mode-badge" class="mode-badge">
+                Connecting...
+            </span>
+
+        </div>
+    </header>
+
+    <main>
+
+        <p id="demo-banner" class="demo-banner" hidden>
+            Demo mode — all displayed data is fictional.
+        </p>
+
+        <section class="card game-selection">
+            <h2>Game selection</h2>
+
+            <p class="muted">
+                Select a game to view seating availability.
+            </p>
+
+            <label for="event-select">Choose a game</label>
+
+            <select id="event-select">
+                <option value="">Loading games...</option>
+            </select>
+        </section>
+
+        <p id="status-message" role="status" aria-live="polite">
+            Select a game to see ticket availability.
+        </p>
+
+        <div id="dashboard" hidden>
+
+            <section class="stats-grid" aria-label="Ticket statistics">
+
+                <article class="card stat-card">
+                    <span class="stat-label">Available</span>
+                    <strong id="available-count"
+                            class="stat-value available-value">
+                        —
+                    </strong>
+                    <span class="stat-description">
+                        Seats available
+                    </span>
+                </article>
+
+                <article class="card stat-card">
+                    <span class="stat-label">Unavailable</span>
+                    <strong id="unavailable-count" class="stat-value">
+                        —
+                    </strong>
+                    <span class="stat-description">
+                        Non-available seats
+                    </span>
+                </article>
+
+                <article class="card stat-card">
+                    <span class="stat-label">Tracked seats</span>
+                    <strong id="total-count" class="stat-value">
+                        —
+                    </strong>
+                    <span class="stat-description">
+                        Regular seating sections
+                    </span>
+                </article>
+
+            </section>
+
+            <section class="card availability-card">
+
+                <div class="availability-heading">
+                    <h2>Overall availability</h2>
+                    <strong id="overall-percentage">—</strong>
+                </div>
+
+                <progress id="availability-progress"
+                          max="100"
+                          value="0"
+                          aria-label="Overall seat availability">
+                </progress>
+
+                <div class="availability-details">
+                    <span>Available seats</span>
+                    <span id="availability-ratio">—</span>
+                </div>
+
+            </section>
+
+            <section class="card breakdown-card">
+
+                <div class="section-heading">
+                    <h2>Section breakdown</h2>
+                    <p class="muted">
+                        Ticket availability by seating section.
+                    </p>
+                </div>
+
+                <div id="results" class="table-container"></div>
+
+                <p class="table-note">
+                    Unavailable seats may include sold, reserved
+                    or blocked seats. VIP sections are excluded.
+                </p>
+
+            </section>
+
+        </div>
+
+        <footer>
+            Ticket Sales Tracker &middot; Personal analytics project
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

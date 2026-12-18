@@ -1,0 +1,544 @@
+/* =========================
+   Design tokens
+   ========================= */
+
+:root {
+    --primary: #142235;
+    --accent: #ed7926;
+    --background: #f1f4f8;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================
+   Base styles
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   Header
+   ========================= */
+
+.app-header {
+    background: var(--primary);
+    color: white;
+    border-bottom: 4px solid var(--accent);
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--accent);
+    border-radius: 10px;
+    color: var(--primary);
+}
+
+.brand-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.brand h1 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand p {
+    color: #b6c3d4;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.mode-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #26374c;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================
+   Shared cards
+   ========================= */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+/* =========================
+   Game selection
+   ========================= */
+
+.game-selection {
+    margin-bottom: 24px;
+}
+
+.game-selection .muted {
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+select:hover {
+    border-color: var(--muted);
+}
+
+select:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* =========================
+   Status messages
+   ========================= */
+
+#status-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 16px;
+}
+
+#status-message:empty {
+    padding: 0;
+}
+
+#status-message.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 8px;
+}
+
+.demo-banner {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+
+    background: #e8f0fe;
+    border: 1px solid #a8c7fa;
+    border-radius: 8px;
+    color: #174ea6;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   Statistics
+   ========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.available-value {
+    color: var(--success);
+}
+
+.stat-description {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================
+   Overall availability
+   ========================= */
+
+.availability-card {
+    margin-bottom: 20px;
+}
+
+.availability-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+#overall-percentage {
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#availability-progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: var(--border);
+    color: var(--accent);
+}
+
+#availability-progress::-webkit-progress-bar {
+    background: var(--border);
+    border-radius: 20px;
+}
+
+#availability-progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 20px;
+}
+
+#availability-progress::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 20px;
+}
+
+.availability-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   Section breakdown
+   ========================= */
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading .muted {
+    margin-top: 4px;
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+th:first-child {
+    width: 14%;
+}
+
+th:nth-child(2),
+th:nth-child(3),
+th:nth-child(4) {
+    width: 21%;
+}
+
+th:last-child {
+    width: 23%;
+}
+
+thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* Section labels */
+
+.section-name {
+    font-weight: 700;
+}
+
+.section-A {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.section-B {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
+
+.section-C {
+    background: #ccfbf1;
+    color: #115e59;
+}
+
+.section-D {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.section-E {
+    background: #f5d0e6;
+    color: #8b1e5b;
+}
+
+/* Availability labels */
+
+.availability-badge {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.availability-low {
+    color: #b00020;
+    background: #ffd9de;
+}
+
+.availability-medium-low {
+    color: #a34b00;
+    background: #ffe5cc;
+}
+
+.availability-medium {
+    color: #856404;
+    background: #fff3cd;
+}
+
+.availability-high {
+    color: #176b2c;
+    background: #d9f2df;
+}
+
+.table-note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+footer {
+    padding: 28px 0 8px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================
+   Responsive layout
+   ========================= */
+
+@media (max-width: 700px) {
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .header-content {
+        padding: 18px 16px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 27px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .stat-description {
+        font-size: 11px;
+    }
+
+    th,
+    td {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 32px;
+    }
+
+    .availability-heading h2 {
+        font-size: 16px;
+    }
+}

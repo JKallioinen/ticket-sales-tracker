@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated data
+data/*.csv
+
+# Logs
+*.log
+
+# Local development notes
+LiveDay_Prompt.txt
+LiveDay.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db
