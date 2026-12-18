@@ -17,7 +17,7 @@
     "nodejs",
     "express",
     "ticket-availability",
-    "web-scraping",
+    "data-aggregation",
     "data-collection"
   ],
   "author": "Jimi Kallioinen",

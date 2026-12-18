@@ -6,7 +6,7 @@ import {
 import { saveToCsv } from "../src/history.js";
 
 async function initializeHistory() {
-    console.log("Fetching HPK games...");
+    console.log("Fetching demo games...");
 
     const events = await getEvents();
 

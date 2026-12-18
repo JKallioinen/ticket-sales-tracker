@@ -32,6 +32,22 @@ The initial command-line prototype gradually evolved into a web application with
 
 This public portfolio version uses fictional events and synthetic seating data, allowing the application to be tested without relying on an external ticketing service.
 
+## Original Data Integration
+
+The original implementation retrieved ticket availability information from an external ticketing platform.
+
+The integration involved:
+
+- Investigating network requests using browser developer tools.
+- Identifying event and seating section identifiers.
+- Extracting event information from HTML.
+- Retrieving and processing structured JSON responses.
+- Aggregating seat availability across multiple seating sections.
+- Recording historical availability snapshots.
+
+The public portfolio version uses synthetic data because permission to distribute the original third-party integration has not been confirmed.
+
+
 ## Features
 
 - Interactive game selection
@@ -113,6 +129,10 @@ ticket-sales-tracker/
 │   ├── index.html
 │   ├── script.js
 │   └── style.css
+├── screenshots/
+│   ├── dashboard.png
+│   ├── mobile.png
+│   └── section-breakdown.png
 ├── scripts/
 │   └── initialize-history.js
 ├── src/
@@ -136,7 +156,7 @@ The `data/` directory is created automatically when availability data is recorde
 |---|---|---|
 | GET | `/api/config` | Returns the application mode |
 | GET | `/api/events` | Returns available events |
-| GET | `/api/tickets/:eventId` | Returns section-level and aggregated availability statistics |
+| GET | `/api/tickets/:eventId` | Returns availability statistics and saves a snapshot to a CSV file |
 
 ## Technical Design
 
@@ -169,18 +189,3 @@ Through this project, I gained practical experience in:
 ## Development Approach
 
 This is a personal project developed iteratively from an initial prototype. Generative AI was used as a development assistant for implementation, debugging, refactoring and exploring alternative solutions.
-
-## Original Data Integration
-
-The original implementation retrieves ticket availability information from an external ticketing platform.
-
-The integration involved:
-
-- Investigating network requests using browser developer tools.
-- Identifying event and seating section identifiers.
-- Extracting event information from HTML.
-- Retrieving and processing structured JSON responses.
-- Aggregating seat availability across multiple seating sections.
-- Recording historical availability snapshots.
-
-The public portfolio version uses synthetic data because permission to distribute the original third-party integration has not been confirmed.
