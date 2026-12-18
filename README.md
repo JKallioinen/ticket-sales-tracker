@@ -7,6 +7,23 @@ A web-based hockey ticket availability tracker originally developed to retrieve 
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
 ![Tests](https://img.shields.io/badge/Unit_tests-10-blue)
 
+## Preview
+
+![Ticket Sales Tracker dashboard](screenshots/dashboard.png)
+
+<details>
+<summary>View additional screenshots</summary>
+
+### Section breakdown
+
+![Section-level availability](screenshots/section-breakdown.png)
+
+### Mobile view
+
+<img src="screenshots/mobile.png" width="300" alt="Mobile dashboard">
+
+</details>
+
 ## Project Background
 
 This project started as a personal tool to estimate attendance at local ice hockey games. I wanted to get a better understanding of how busy a game might be before deciding when to arrive and whether to travel by car.
